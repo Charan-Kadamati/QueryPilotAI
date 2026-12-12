@@ -1,0 +1,25 @@
+order_id,order_date,region,category,product_name,sales_rep,units_sold,unit_price,revenue,status
+1001,2026-01-08,South,Electronics,Wireless Noise-Cancelling Headphones,Aarav Sharma,4,149.99,599.96,completed
+1002,2026-01-14,North,Furniture,Ergonomic Mesh Office Chair,Priya Nair,2,249.00,498.00,completed
+1003,2026-01-22,West,Office Supplies,Aluminum Laptop Riser Stand,Rohan Verma,6,39.99,239.94,completed
+1004,2026-02-03,East,Electronics,27-Inch IPS Monitor,Maya Patel,3,279.00,837.00,completed
+1005,2026-02-11,South,Apparel,Waterproof Commuter Jacket,Aarav Sharma,5,129.00,645.00,completed
+1006,2026-02-19,North,Electronics,USB-C Mechanical Keyboard,Vikram Iyer,7,89.50,626.50,pending
+1007,2026-02-25,West,Furniture,Standing Desk Frame Pro,Rohan Verma,1,399.00,399.00,completed
+1008,2026-03-04,East,Office Supplies,Magnetic Glass Whiteboard,Maya Patel,4,84.00,336.00,completed
+1009,2026-03-12,South,Electronics,Portable SSD 1TB,Aarav Sharma,8,109.99,879.92,completed
+1010,2026-03-21,North,Apparel,Merino Wool Crewneck Sweater,Priya Nair,5,78.00,390.00,returned
+1011,2026-03-28,West,Electronics,4K Ultra HD Webcam,Rohan Verma,5,119.00,595.00,completed
+1012,2026-04-05,East,Furniture,Dual-Monitor Clamp Arm,Maya Patel,6,68.00,408.00,completed
+1013,2026-04-14,South,Electronics,Smart Fitness Watch,Aarav Sharma,4,199.00,796.00,completed
+1014,2026-04-22,North,Office Supplies,Heavy-Duty Paper Shredder,Vikram Iyer,3,112.00,336.00,completed
+1015,2026-04-29,West,Apparel,Everyday Canvas Backpack,Rohan Verma,9,58.00,522.00,completed
+1016,2026-05-06,East,Electronics,Bluetooth Travel Speaker,Maya Patel,10,59.99,599.90,pending
+1017,2026-05-15,South,Furniture,LED Desk Ambient Lamp,Aarav Sharma,7,42.00,294.00,completed
+1018,2026-05-23,North,Electronics,27-Inch IPS Monitor,Priya Nair,5,279.00,1395.00,completed
+1019,2026-05-30,West,Office Supplies,Hardcover Dot-Grid Notebook 2-Pack,Rohan Verma,15,22.00,330.00,completed
+1020,2026-06-04,East,Apparel,Classic Denim Jacket,Maya Patel,4,94.00,376.00,completed
+1021,2026-06-11,South,Electronics,Portable SSD 1TB,Aarav Sharma,6,109.99,659.94,completed
+1022,2026-06-17,North,Furniture,Ergonomic Mesh Office Chair,Vikram Iyer,3,249.00,747.00,completed
+1023,2026-06-22,West,Electronics,Wireless Noise-Cancelling Headphones,Rohan Verma,5,149.99,749.95,completed
+1024,2026-06-27,East,Office Supplies,Mesh Ergonomic Lumbar Cushion,Maya Patel,8,34.50,276.00,returned
