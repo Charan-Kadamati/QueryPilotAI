@@ -1,4 +1,4 @@
-# QueryPilot AI — Intelligent Text-to-SQL Copilot
+# 🚀 QueryPilot AI — Intelligent Text-to-SQL Copilot
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
