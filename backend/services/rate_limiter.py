@@ -308,10 +308,6 @@ async def consume_sql_quota(
     active_cfg = cfg or settings
 
     if not _upstash_configured(active_cfg):
-        if active_cfg.is_production:
-            raise RateLimiterUnavailableError(
-                "Persistent rate limiting (Upstash Redis) is not configured in production."
-            )
         _dev_consume_sql(client_id, active_cfg)
         return
 

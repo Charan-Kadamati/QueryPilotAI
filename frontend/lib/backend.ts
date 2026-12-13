@@ -31,12 +31,15 @@ export async function forwardToBackend(
     );
   }
 
-  const backendUrl = (process.env.BACKEND_URL || "").trim().replace(/\/+$/, "");
+  const rawBackendUrl = (process.env.BACKEND_URL || "").trim();
   const internalKey = (process.env.INTERNAL_API_KEY || "").trim();
 
-  if (!backendUrl) {
+  if (!rawBackendUrl) {
     return NextResponse.json(
-      { detail: "BACKEND_URL is not configured on the Next.js server." },
+      {
+        detail:
+          "BACKEND_URL is not configured. Ensure the 'backend' service binding is declared in vercel.json (or set BACKEND_URL in .env.local for standalone dev).",
+      },
       { status: 503 }
     );
   }
@@ -56,9 +59,13 @@ export async function forwardToBackend(
     headers["x-vercel-forwarded-for"] = vercelClientIp;
   }
 
-  const targetUrl = options.queryString
-    ? `${backendUrl}${path}?${options.queryString}`
-    : `${backendUrl}${path}`;
+  const normalizedBase = rawBackendUrl.endsWith("/")
+    ? rawBackendUrl
+    : `${rawBackendUrl}/`;
+  const targetUrl = new URL(path.replace(/^\/+/, ""), normalizedBase);
+  if (options.queryString) {
+    targetUrl.search = options.queryString;
+  }
 
   try {
     const response = await fetch(targetUrl, {

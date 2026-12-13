@@ -253,6 +253,30 @@ def test_ai_requests_have_no_app_rate_limit(
         app.dependency_overrides.clear()
 
 
+def test_production_execute_and_ready_without_upstash(
+    test_settings: Settings,
+    auth_headers: dict[str, str],
+) -> None:
+    prod_cfg = replace(test_settings, app_env="production")
+    app.dependency_overrides[get_settings] = lambda: prod_cfg
+    try:
+        with TestClient(app) as prod_client:
+            ready_res = prod_client.get("/ready")
+            assert ready_res.status_code == 200
+            assert ready_res.json()["status"] == "ready"
+
+            exec_res = prod_client.post(
+                "/api/execute",
+                headers=auth_headers,
+                json={"sql_query": "SELECT product_name, price FROM products LIMIT 3"},
+            )
+            assert exec_res.status_code == 200
+            assert exec_res.json()["row_count"] == 3
+    finally:
+        app.dependency_overrides.clear()
+        reset_dev_rate_limits()
+
+
 def test_sql_execution_rate_limiter_integration_mocked(
     test_settings: Settings,
     auth_headers: dict[str, str],

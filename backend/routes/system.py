@@ -45,9 +45,7 @@ async def ready(
     )
     auth_configured = bool(cfg.internal_api_key)
 
-    overall_ready = db_ok and auth_configured and (
-        redis_configured if cfg.is_production else True
-    )
+    overall_ready = db_ok and auth_configured
     if not overall_ready:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
 
@@ -59,10 +57,10 @@ async def ready(
         rate_limiter_configured=redis_configured,
         details={
             "database": db_message,
-            "ai": "Configured" if ai_configured else "GEMINI_API_KEY missing (manual SQL playground available)",
+            "ai": "Configured" if ai_configured else "GEMINI_API_KEY missing (users can enter a key in UI or use Manual SQL Playground)",
             "rate_limiter": "Upstash Redis configured"
             if redis_configured
-            else ("Required in production" if cfg.is_production else "Development in-memory fallback"),
+            else "Optional (in-memory SQL rate limit)",
             "auth": "Configured" if auth_configured else "INTERNAL_API_KEY missing",
         },
     )

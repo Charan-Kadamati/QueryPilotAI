@@ -1,6 +1,39 @@
 # QueryPilot AI — Vercel Deployment Guide
 
-This guide walks through deploying both **QueryPilot AI** projects (`querypilot-backend` and `querypilot-ai`) from a single GitHub repository to **Vercel Hobby** at **₹0/month recurring cost**.
+QueryPilot AI supports **Vercel Services** (in Beta on all Vercel plans), deploying both the Next.js `frontend` and FastAPI `backend` from the repository root (`vercel.json`) as **one Vercel project** with private service bindings (`BACKEND_URL`) and shared environment variables. (You can alternatively deploy `backend/` and `frontend/` as two separate Vercel projects.)
+
+---
+
+## 0. Recommended: Single-Project Deployment with Vercel Services (Beta)
+
+Root [vercel.json](./vercel.json) defines two services:
+- **`frontend`** (`root: "frontend"`, `framework: "nextjs"`): Public ingress (`/(.*)`), including all `/api/*` BFF Route Handlers. Declares a service binding to `backend` injected into `BACKEND_URL` at runtime.
+- **`backend`** (`root: "backend"`, `framework: "fastapi"`, `entrypoint: "app:app"`): Internal/private service (no public rewrite), bundling `data/querypilot.db` via `services.backend.functions`.
+
+### Local Testing with `vercel dev`
+```powershell
+npm i -g vercel
+vercel dev
+```
+`vercel dev` runs both services together and injects `BACKEND_URL` automatically.
+
+### Deploying as One Vercel Project
+1. In the **Vercel Dashboard**, click **Add New → Project** and import your GitHub repository (`Charan-Kadamati/QueryPilotAI`).
+2. Leave **Root Directory** at the repository root (`.`). Vercel reads `/vercel.json`.
+3. Add **Environment Variables** in the project (do **not** set `BACKEND_URL` manually—Vercel injects it from the service binding):
+   - **Required:**
+     - `INTERNAL_API_KEY=<64_char_hex_secret>`
+     - `APP_ENV=production`
+     - `ENABLE_DOCS=false`
+     - `DATABASE_ENGINE=sqlite`
+     - `SQLITE_DB_PATH=data/querypilot.db`
+   - **Recommended (for default server Gemini):**
+     - `GEMINI_API_KEY=<your_free_tier_gemini_key>`
+     - `GEMINI_MODEL=gemini-2.5-flash`
+   - **Optional (persistent SQL rate limiting across serverless instances):**
+     - `UPSTASH_REDIS_REST_URL=<your_upstash_rest_url>`
+     - `UPSTASH_REDIS_REST_TOKEN=<your_upstash_rest_token>`
+4. Click **Deploy** (or **Redeploy** after saving environment variables).
 
 ---
 

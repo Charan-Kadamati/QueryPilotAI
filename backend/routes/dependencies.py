@@ -26,7 +26,7 @@ def require_internal_api_key(
     if not expected_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Internal API authentication is not configured on the server.",
+            detail="Internal API authentication is not configured on the server. Add INTERNAL_API_KEY to your environment variables and redeploy.",
         )
 
     if not provided_key or not hmac.compare_digest(
