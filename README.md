@@ -2,12 +2,11 @@
 
 <div align="center">
 
-### Ask in English. Generate SQL. Discover Insights.
+**Ask in English. Generate SQL. Discover Insights.**
 
-A secure, full-stack Generative AI platform for natural language database analytics.
+A full-stack Generative AI platform for secure natural language database analytics.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Application-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://querypilotai.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Charan-Kadamati/QueryPilotAI)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_QueryPilot_AI-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://querypilotai.vercel.app/)
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js)](https://nextjs.org/)
@@ -16,11 +15,19 @@ A secure, full-stack Generative AI platform for natural language database analyt
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel)](https://querypilotai.vercel.app/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com/)
 
-**[🌐 Live Application](https://querypilotai.vercel.app/)** ·
-**[💻 Launch Workspace](https://querypilotai.vercel.app/dashboard)** ·
-**[🏗️ Architecture](./ARCHITECTURE.md)**
+[![Database Records](https://img.shields.io/badge/Database_Records-2%2C210-success?style=flat-square)](#-database-design)
+[![LLM Providers](https://img.shields.io/badge/LLM_Providers-4-blueviolet?style=flat-square)](#-technology-stack)
+[![Benchmark Questions](https://img.shields.io/badge/Benchmark_Questions-20-blue?style=flat-square)](#-testing--evaluation)
+[![SQL Security](https://img.shields.io/badge/SQL_Security-Read_Only-success?style=flat-square)](#-security--reliability)
+
+**[🌐 Live Demo](https://querypilotai.vercel.app/)** •
+[Features](#-key-features) •
+[Screenshots](#-application-gallery) •
+[Architecture](#-system-architecture) •
+[Security](#-security--reliability) •
+[Quickstart](#-quickstart)
 
 </div>
 
@@ -28,21 +35,23 @@ A secure, full-stack Generative AI platform for natural language database analyt
 
 ## 📌 Project Overview
 
-Traditional database analytics requires technical knowledge of SQL, database schemas, joins, and aggregation functions, creating a barrier for non-technical users.
+Accessing relational databases traditionally requires knowledge of SQL, database schemas, joins, and aggregation functions.
 
-**QueryPilot AI** bridges this gap by enabling users to interact with relational databases using plain English. It combines Large Language Models (LLMs), schema-aware prompt engineering, Abstract Syntax Tree (AST) validation, and interactive data visualization into a unified analytics platform.
+**QueryPilot AI** simplifies this process by allowing users to ask business questions in plain English and receive validated SQL queries, real database results, interactive visualizations, and AI-generated insights.
 
-The system generates SQL queries, validates them against security rules, executes approved read-only queries, and transforms database results into interactive charts, tables, AI-generated summaries, and downloadable reports.
+The application combines **Large Language Models (LLMs), schema-aware prompt engineering, Abstract Syntax Tree (AST) validation, and read-only database execution** within a modern full-stack architecture.
 
-> **Live Demo:** [querypilotai.vercel.app](https://querypilotai.vercel.app/)
+> **Problem:** Non-technical users depend on SQL expertise to access business data.
 >
-> Explore the live SQL preview without consuming AI generation quota.
+> **Solution:** A conversational AI copilot that translates natural language into validated SQL and actionable analytics.
 
 ---
 
 ## 📊 Project at a Glance
 
-| Database Records | Relational Tables | LLM Provider Options | Benchmark Questions |
+<div align="center">
+
+| Database Records | Relational Tables | LLM Providers | Benchmark Questions |
 | :---: | :---: | :---: | :---: |
 | **2,210** | **5** | **4** | **20** |
 
@@ -50,21 +59,23 @@ The system generates SQL queries, validates them against security rules, execute
 | :---: | :---: | :---: | :---: |
 | **200 Rows** | **3 Seconds** | **2** | **2,000 Rows** |
 
+</div>
+
 ---
 
-## 🌟 Key Features
+## ✨ Key Features
 
 | Feature | Description |
 | :--- | :--- |
-| 🤖 **Natural Language to SQL** | Schema-aware SQL generation using Google Gemini and additional LLM providers. |
-| 🛡️ **AST-Based SQL Validation** | SQLGlot structural inspection restricts execution to approved read-only queries. |
-| 💬 **Conversational Analytics** | Context-aware follow-up questions and SQL refinement. |
-| 📈 **Interactive Visualization** | Automatic bar, line, and pie chart selection using Recharts. |
-| 🧠 **AI Result Summarization** | Plain-English explanations of trends, top contributors, and outliers. |
-| 📂 **Bring Your Own CSV** | Analyze custom CSV datasets using ephemeral SQLite databases. |
+| 🤖 **Text-to-SQL Generation** | Converts natural language into SQL using schema-aware LLM prompting. |
+| 🛡️ **AST-Based SQL Validation** | Uses SQLGlot to restrict queries to approved read-only operations. |
+| 💬 **Conversational Analytics** | Supports follow-up questions and contextual SQL refinement. |
+| 📈 **Interactive Visualization** | Automatically selects bar, line, or pie charts based on query results. |
+| 🧠 **AI Result Summarization** | Explains trends, top contributors, and outliers in plain English. |
+| 📂 **Bring Your Own CSV** | Supports custom CSV analytics through ephemeral SQLite databases. |
 | 🗄️ **Schema Explorer** | Interactive database tables, relationships, and ER diagrams. |
 | ⚡ **SQL Playground** | Manually write, validate, and execute read-only SQL queries. |
-| 🔄 **Bounded Query Repair** | One controlled repair attempt when generated SQL fails validation. |
+| 🔄 **Bounded Query Repair** | Allows one controlled repair attempt when generated SQL fails validation. |
 | 🔐 **Multi-Provider AI** | Supports Gemini, OpenAI, Anthropic Claude, and compatible local models. |
 
 ---
@@ -74,7 +85,7 @@ The system generates SQL queries, validates them against security rules, execute
 | 01. Landing Page | 02. Live SQL Generation |
 | :---: | :---: |
 | [![Landing Page](docs/screenshots/landing-desktop.png)](docs/screenshots/landing-desktop.png) | [![Live SQL Preview](docs/screenshots/landing-live-preview.png)](docs/screenshots/landing-live-preview.png) |
-| *Application overview and live demo* | *Natural language to SQL conversion* |
+| *Modern application interface* | *Natural language to SQL conversion* |
 
 | 03. AI Copilot Workspace | 04. Interactive Data Visualization |
 | :---: | :---: |
@@ -92,10 +103,10 @@ The system generates SQL queries, validates them against security rules, execute
 
 ```mermaid
 flowchart TD
-    USER["User / Natural Language Question"]
+    USER["👤 User / Natural Language Question"]
 
     subgraph Frontend["Frontend — Next.js + React"]
-        UI["AI Copilot Workspace"]
+        UI["Copilot Workspace"]
         BFF["Backend-for-Frontend"]
         OUTPUT["Results / Charts / AI Summary"]
         UI --> BFF
@@ -116,7 +127,7 @@ flowchart TD
         CHECK -->|Approved| EXEC
     end
 
-    subgraph External["AI & Infrastructure Services"]
+    subgraph External["External Services"]
         AI["Gemini / OpenAI / Claude / Local LLM"]
         REDIS[("Upstash Redis")]
     end
@@ -149,7 +160,7 @@ flowchart TD
     class DB,REDIS database
 ```
 
-### 🔄 Query Processing Workflow
+### Query Processing Pipeline
 
 ```mermaid
 flowchart LR
@@ -161,13 +172,13 @@ flowchart LR
 ```
 
 1. The user submits a natural language question.
-2. The backend retrieves database schema metadata and conversational context.
-3. The selected LLM generates a structured SQL response.
+2. Database metadata and conversational context are supplied to the selected LLM.
+3. The model generates a structured SQL response.
 4. SQLGlot validates the query against approved statements, tables, columns, and functions.
-5. The user executes the validated SQL, which is checked again before database execution.
-6. Results are presented through tables, charts, CSV exports, and optional AI summaries.
+5. The user can execute the validated SQL, which is checked again before database execution.
+6. Results are presented through interactive tables, charts, CSV exports, and optional AI summaries.
 
-For detailed architecture documentation, see [ARCHITECTURE.md](./ARCHITECTURE.md).
+For additional details, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ---
 
@@ -175,63 +186,54 @@ For detailed architecture documentation, see [ARCHITECTURE.md](./ARCHITECTURE.md
 
 ### User Question
 
-> Show total sales by category.
+> Show the total number of orders placed by each customer.
 
-### Example SQL Query
+### Illustrative Generated SQL
 
 ```sql
 SELECT
-    c.category_name,
-    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_revenue,
-    COUNT(DISTINCT o.order_id) AS completed_orders
-FROM categories c
-INNER JOIN products p
-    ON p.category_id = c.category_id
-INNER JOIN order_items oi
-    ON oi.product_id = p.product_id
-INNER JOIN orders o
-    ON o.order_id = oi.order_id
-WHERE o.status = 'completed'
-GROUP BY c.category_id, c.category_name
-ORDER BY total_revenue DESC;
+    customer_id,
+    COUNT(*) AS total_orders
+FROM orders
+GROUP BY customer_id
+ORDER BY total_orders DESC;
 ```
 
 ### Application Output
 
-- Validated and executable SQL query.
-- Category-wise revenue and completed order counts.
-- Interactive database results and visualizations.
-- Optional AI-generated business insights.
-- Downloadable CSV report.
+- Validated SQL query
+- Interactive database results
+- Automatically selected visualization
+- Optional AI-generated business insights
+- Downloadable CSV report
 
-**[▶ Try this query in the live application](https://querypilotai.vercel.app/)**
+**[▶ Try QueryPilot AI](https://querypilotai.vercel.app/)**
 
-### Example Business Questions
+### Example Business Use Cases
 
 | Business Objective | Natural Language Question |
 | :--- | :--- |
 | Revenue Analysis | What is the total revenue generated? |
 | Product Performance | Show the top five best-selling products. |
 | Customer Analytics | Which customers placed the most orders? |
-| Sales Trends | Show monthly revenue trends. |
+| Sales Trends | Show historical monthly sales trends. |
 | Category Performance | Which category generates the most revenue? |
-| Order Analytics | What is the average order value? |
 
 ---
 
-## ⚙️ Key Engineering Decisions
+## ⚙️ Engineering Decisions
 
-| Design Decision | Engineering Rationale |
+| Design Decision | Reason |
 | :--- | :--- |
-| **Schema-Aware Prompting** | Grounds SQL generation in actual database metadata, reducing unsupported table and column references. |
-| **SQLGlot AST Validation** | Enables structural SQL inspection instead of relying solely on keyword filtering. |
-| **Read-Only Database Execution** | Adds database-level protection independently of the LLM. |
+| **Schema-Aware Prompting** | Grounds SQL generation in actual database tables and relationships, reducing unsupported schema references. |
+| **SQLGlot AST Validation** | Provides structural SQL inspection instead of relying solely on keyword filtering. |
+| **Read-Only Database Execution** | Adds database-level protection even if generated SQL is incorrect. |
 | **Bounded SQL Repair** | Limits repeated model calls and uncontrolled retry loops. |
-| **Next.js Backend-for-Frontend** | Keeps internal service credentials server-side and separates frontend logic from backend services. |
-| **SQLite for Cloud Deployment** | Avoids requiring a separately hosted relational database for the portfolio demonstration. |
-| **MySQL for Local Development** | Supports a second relational database engine and SQL dialect. |
+| **Next.js Backend-for-Frontend** | Keeps shared internal credentials server-side and separates UI logic from backend services. |
+| **SQLite for Cloud Deployment** | Avoids the need for a separately hosted relational database for the portfolio demonstration. |
+| **MySQL for Local Development** | Demonstrates support for a second relational database engine and SQL dialect. |
 | **Redis Rate Limiting** | Controls AI request quotas and helps prevent excessive API usage. |
-| **Ephemeral CSV Processing** | Supports custom dataset analytics without persistent server-side file storage. |
+| **Ephemeral CSV Processing** | Enables custom dataset analysis without persistent server-side file storage. |
 
 ---
 
@@ -241,7 +243,7 @@ ORDER BY total_revenue DESC;
 | :--- | :--- |
 | **Frontend** | Next.js 15, React 19, TypeScript |
 | **UI & Styling** | Tailwind CSS v4, Lucide React |
-| **Backend** | Python 3.12, FastAPI, Pydantic v2 |
+| **Backend** | Python 3.12, FastAPI, Pydantic |
 | **Generative AI** | Google Gemini, OpenAI, Anthropic Claude |
 | **Local LLMs** | Ollama, LM Studio |
 | **Prompt Engineering** | Schema-aware prompting, structured outputs, conversational context |
@@ -257,9 +259,9 @@ ORDER BY total_revenue DESC;
 
 ## 🗄️ Database Design
 
-QueryPilot AI uses a realistic synthetic e-commerce database containing **2,210 records across five interconnected relational tables**.
+QueryPilot AI uses a synthetic e-commerce relational database containing **2,210 records across five interconnected tables**.
 
-| Database Table | Records | Description |
+| Table | Records | Description |
 | :--- | ---: | :--- |
 | `customers` | 100 | Customer information |
 | `categories` | 10 | Product categories |
@@ -278,7 +280,7 @@ erDiagram
     CATEGORIES ||--o{ PRODUCTS : categorizes
 ```
 
-The database supports realistic business analytics involving joins, aggregations, grouping, filtering, ranking, and historical sales trends.
+The database supports realistic analytics involving joins, aggregations, grouping, filtering, ranking, and historical sales trends.
 
 **SQLite** is used for cloud deployment, while **MySQL** is supported for local development.
 
@@ -289,7 +291,7 @@ The database supports realistic business analytics involving joins, aggregations
 QueryPilot AI implements defense-in-depth security controls rather than trusting LLM-generated SQL directly.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Generated or Manual SQL"] --> B["SQLGlot AST Inspection"]
     B --> C{"Read-Only and Approved?"}
     C -->|No| D["Reject Query"]
@@ -317,7 +319,7 @@ flowchart TD
 | **Execution Control** | Three-second SQLite execution deadline |
 | **Result Protection** | Maximum 200 returned rows |
 | **CSV Export Security** | Spreadsheet formula-injection protection |
-| **Secret Management** | Server-side application credentials |
+| **Secret Management** | Server-side environment variables |
 
 ### Expected SQL Validation Behavior
 
@@ -385,34 +387,7 @@ node --test tests/csv-and-chart.test.mjs
 | `POST` | `/api/explain` | Explain generated SQL |
 | `POST` | `/api/summarize` | Generate AI result summaries |
 
-Protected backend endpoints require internal API authentication. Public deployment paths depend on Vercel service routing.
-
----
-
-## ☁️ Cloud Deployment
-
-**Production Application:** [https://querypilotai.vercel.app/](https://querypilotai.vercel.app/)
-
-QueryPilot AI uses a Vercel deployment architecture with a Next.js frontend, FastAPI backend, bundled read-only SQLite database, and external AI services.
-
-```mermaid
-flowchart TD
-    USER["Web Browser"] --> VERCEL["Vercel Cloud"]
-
-    subgraph Application["QueryPilot AI"]
-        VERCEL --> FRONTEND["Next.js Frontend"]
-        FRONTEND --> BFF["Next.js BFF Routes"]
-        BFF --> BACKEND["FastAPI Backend"]
-        BACKEND --> DB[("Bundled SQLite Database")]
-    end
-
-    BACKEND <-->|AI Requests| GEMINI["Google Gemini API"]
-    BACKEND <-->|Quota Management| REDIS["Upstash Redis"]
-```
-
-Deployment configuration and required environment variables are documented in [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md).
-
-The application is subject to hosting limits, model availability, and AI provider quotas.
+Protected backend endpoints require internal API authentication.
 
 ---
 
@@ -508,6 +483,20 @@ npm run dev
 
 ---
 
+## ☁️ Deployment
+
+[![Live Application](https://img.shields.io/badge/Vercel-Live_Application-000000?style=for-the-badge&logo=vercel)](https://querypilotai.vercel.app/)
+
+**Live URL:** https://querypilotai.vercel.app/
+
+QueryPilot AI uses a Vercel deployment architecture with a Next.js frontend, FastAPI backend, bundled read-only SQLite database, and external AI services.
+
+Deployment configuration and required environment variables are documented in [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md).
+
+The public application is subject to hosting limits, model availability, and AI provider quotas.
+
+---
+
 ## 📁 Repository Structure
 
 ```text
@@ -544,8 +533,8 @@ QueryPilotAI/
 - Query results are limited to 200 rows.
 - CSV uploads are limited to 512 KB and 2,000 rows.
 - AI generation depends on provider availability and configured quotas.
-- Local LLMs require a compatible network environment and cannot be accessed directly from a cloud backend through localhost.
-- SQL generation accuracy depends on the selected model, question complexity, and database schema.
+- Local LLMs require a compatible local network environment.
+- Benchmark accuracy depends on the selected model and evaluation dataset.
 
 ---
 
@@ -560,6 +549,6 @@ QueryPilotAI/
 SRM University, Chennai
 
 [![GitHub](https://img.shields.io/badge/GitHub-Charan--Kadamati-181717?style=for-the-badge&logo=github)](https://github.com/Charan-Kadamati)
-[![Live Project](https://img.shields.io/badge/Live_Project-QueryPilot_AI-22C55E?style=for-the-badge&logo=vercel)](https://querypilotai.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-QueryPilot_AI-22C55E?style=for-the-badge&logo=vercel)](https://querypilotai.vercel.app/)
 
 </div>
